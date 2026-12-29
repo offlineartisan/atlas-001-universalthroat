@@ -2,13 +2,13 @@
 
 **Open glottis** · Model vocal folds, breath and nasal resonance.
 
-![Atlas 001 Open glottis CLAP editor with Vowel, Breath, Throat and Nasal controls](docs/screenshot.png)
+![Atlas 001 Open glottis Studio Heritage CLAP editor with Vowel, Breath, Throat and Nasal controls](docs/screenshot.png)
 
 [More in Voices and winds](https://github.com/offlineartisan/gedk-atlas#voices-and-winds) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [babysor/UniversalThroat](https://github.com/babysor/UniversalThroat) (MIT) as a real-time stereo CLAP plugin (Instrument / Synth) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [babysor/UniversalThroat](https://github.com/babysor/UniversalThroat) (MIT) as a real-time stereo CLAP plugin (Instrument / Synth) with an embedded software-rendered Studio Heritage UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — 3D physical vocal tract / singing / beatbox synth (`crates/chimera-plugin/` exports VST3/CLAP/AU)
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-001-universalthroat-linux-x86_64.clap.tar.gz` — extract `atlas-001-universalthroat.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-001-universalthroat-macos-arm64.clap.tar.gz` — extract `atlas-001-universalthroat.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Studio Heritage** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=1 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_001_universalthroat.so` to `atlas-001-universalthroat.clap`.
-On macOS, package `target/release/libatlas_001_universalthroat.dylib` into `atlas-001-universalthroat.clap/Contents/MacOS/atlas-001-universalthroat`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
