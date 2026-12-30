@@ -1,6 +1,6 @@
 [package]
 name = "atlas-001-universalthroat"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 license = "MIT"
 description = "3D physical vocal tract / singing / beatbox synth (`crates/chimera-plugin/` exports VST3/CLAP/AU)"
